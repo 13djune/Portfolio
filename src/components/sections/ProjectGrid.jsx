@@ -21,13 +21,18 @@ const ProjectGrid = () => {
             key={project.id}
             className="rounded-lg pixelbutton3 overflow-hidden transition-transform transform hover:scale-105 flex flex-col justify-around items-center pb-4"
           >
-            {project.media[0] && (
+            {project.media && project.media[0] ? (
               <div className="h-48 overflow-hidden w-[-webkit-fill-available]">
                 {project.media[0].type === 'image' ? (
-                  <img src={project.media[0].src} alt="Imagen del proyecto" className="w-full h-full object-cover" />
+                  <img src={project.media[0].src} alt={project.title} className="w-full h-full object-cover" />
                 ) : (
                   <video src={project.media[0].src} controls className="w-full h-full object-cover"></video>
                 )}
+              </div>
+            ) : (
+              <div className="h-48 w-full flex flex-col items-center justify-center bg-text/5 border-b border-text/10 px-4 text-center">
+                <span className="font-daydream text-lg text-primary">{project.title}</span>
+                <span className="font-bit text-sm text-text/70 mt-1">{project.role}</span>
               </div>
             )}
             <div className="p-4 flex flex-col items-center text-center">

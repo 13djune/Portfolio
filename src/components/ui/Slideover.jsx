@@ -33,14 +33,14 @@ const ProjectModal = ({ project, onClose }) => {
 
   const showNextMedia = (e) => {
     e?.stopPropagation();
-    if (project?.media) {
+    if (project?.media?.length > 0) {
       setCurrentMediaIndex((prev) => (prev + 1) % project.media.length);
     }
   };
 
   const showPreviousMedia = (e) => {
     e?.stopPropagation();
-    if (project?.media) {
+    if (project?.media?.length > 0) {
       setCurrentMediaIndex((prev) => (prev - 1 + project.media.length) % project.media.length);
     }
   };
@@ -110,40 +110,42 @@ const ProjectModal = ({ project, onClose }) => {
         <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 md:space-y-8 scrollbar-thin scrollbar-thumb-primary scrollbar-track-transparent">
           
           {/* MEDIA CAROUSEL */}
-          <div className="relative w-full bg-text/5 rounded-xl overflow-hidden group aspect-video md:aspect-[21/9] flex items-center justify-center border-2 border-dashed border-text/20">
-            {project.media[currentMediaIndex] && (
-              project.media[currentMediaIndex].type === 'image' ? (
-                <img
-                  src={project.media[currentMediaIndex].src}
-                  alt={`Slide ${currentMediaIndex}`}
-                  className="w-full h-full object-contain"
-                />
-              ) : (
-                <video
-                  src={project.media[currentMediaIndex].src}
-                  controls
-                  className="w-full h-full object-contain"
-                />
-              )
-            )}
+          {project.media?.length > 0 && (
+            <div className="relative w-full bg-text/5 rounded-xl overflow-hidden group aspect-video md:aspect-[21/9] flex items-center justify-center border-2 border-dashed border-text/20">
+              {project.media[currentMediaIndex] && (
+                project.media[currentMediaIndex].type === 'image' ? (
+                  <img
+                    src={project.media[currentMediaIndex].src}
+                    alt={`Slide ${currentMediaIndex}`}
+                    className="w-full h-full object-contain"
+                  />
+                ) : (
+                  <video
+                    src={project.media[currentMediaIndex].src}
+                    controls
+                    className="w-full h-full object-contain"
+                  />
+                )
+              )}
 
-            {project.media.length > 1 && (
-              <>
-                <button
-                  className="absolute left-2 top-1/2 -translate-y-1/2 p-2 bg-background border-2 border-text hover:bg-primary hover:text-background rounded-lg shadow-pixel text-text transition-all"
-                  onClick={showPreviousMedia}
-                >
-                  <ChevronLeftIcon />
-                </button>
-                <button
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-background border-2 border-text hover:bg-primary hover:text-background rounded-lg shadow-pixel text-text transition-all"
-                  onClick={showNextMedia}
-                >
-                  <ChevronRightIcon />
-                </button>
-              </>
-            )}
-          </div>
+              {project.media.length > 1 && (
+                <>
+                  <button
+                    className="absolute left-2 top-1/2 -translate-y-1/2 p-2 bg-background border-2 border-text hover:bg-primary hover:text-background rounded-lg shadow-pixel text-text transition-all"
+                    onClick={showPreviousMedia}
+                  >
+                    <ChevronLeftIcon />
+                  </button>
+                  <button
+                    className="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-background border-2 border-text hover:bg-primary hover:text-background rounded-lg shadow-pixel text-text transition-all"
+                    onClick={showNextMedia}
+                  >
+                    <ChevronRightIcon />
+                  </button>
+                </>
+              )}
+            </div>
+          )}
 
           {/* TEXTO ADICIONAL */}
           {project.additionalText && (

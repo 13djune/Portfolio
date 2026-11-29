@@ -31,8 +31,7 @@ import talsie2 from '../assets/img/TALSIE1.png';
 import talsie3 from '../assets/img/TALSIE3.png';
 import talsie4 from '../assets/img/TALSIE4.png';
 
-import serenyx1 from '../assets/img/Serenyx1.png';
-import serenyx2 from '../assets/img/Serenyx2.png';
+
 
 import enstock from '../assets/img/EN_STOCK.mp4';
 
@@ -176,10 +175,7 @@ export const projectsData = [
     tools: ['Figma', 'User Persona', 'Prototipado de alta fidelidad', 'Test de usabilidad', 'Design Thinking', 'Investigación de usuarios'],
     time: '5 meses (Diseño Conceptual y Prototipado, Junio 2024)',
     learned: 'Profundicé en el diseño de interfaces sensibles y accesibles para temas de salud mental, aplicando principios de psicología UX.',
-      media: [
-        { type: 'image', src: serenyx1 },
-        { type: 'image', src: serenyx2 },
-      ],
+      media: [],
       additionalText: 'Su propósito principal es proporcionar a los usuarios una herramienta accesible para gestionar problemas cotidianos, aprender sobre ellos y fomentar una comunidad de apoyo. La aplicación está dirigida a personas que buscan complementar su bienestar mental con métodos psicológicos respaldados, aunque no pretende ser un sustituto de la terapia profesional. En un contexto donde un alto porcentaje de la población sufre de trastornos mentales como la depresión, Serenyx emerge como una solución práctica y accesible para mejorar la salud mental en la vida cotidiana. Junio de 2024, Madrid',
       caseDetails: {
         problem: 'Existe una alta prevalencia de problemas de salud mental y se necesita una herramienta digital, práctica y accesible para la gestión emocional diaria.',
