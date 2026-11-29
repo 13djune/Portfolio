@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import '../../index.css'
+import '../../index.css';
+import { useLanguage } from '../../context/LanguageContext';
+
 const menuItems = [
-  { id: 'about', label: 'Sobre mí', icon: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="Music-Headphones-Human--Streamline-Pixel" height="24" width="24" className='fill-current'>
+  { id: 'about', label: { es: 'Sobre mí', en: 'About me' }, icon: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="Music-Headphones-Human--Streamline-Pixel" height="24" width="24" className='fill-current'>
     <desc>Music Headphones Human Streamline Icon: https://streamlinehq.com</desc>
     <title>music-headphones-human</title>
     <g>
@@ -31,7 +33,7 @@ const menuItems = [
       <path d="M0.57375 9.71625h1.1400000000000001v4.5675H0.57375Z" strokeWidth="0.75"></path>
     </g>
   </svg> },
-  { id: 'projects', label: 'Proyectos', icon:<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="Video-Movies-Vintage-Tv-2--Streamline-Pixel" className='fill-current' height="24" width="24">
+  { id: 'projects', label: { es: 'Proyectos', en: 'Projects' }, icon:<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="Video-Movies-Vintage-Tv-2--Streamline-Pixel" className='fill-current' height="24" width="24">
     <desc>Video Movies Vintage Tv 2 Streamline Icon: https://streamlinehq.com</desc>
     <title>video-movies-vintage-tv-2</title>
     <g>
@@ -50,7 +52,7 @@ const menuItems = [
       <path d="m1.1475 2.2874999999999996 1.1400000000000001 0 0 -1.1475 20.572499999999998 0 0 -1.1400000000000001L1.1475 0l0 1.1400000000000001 -1.1475 0 0 14.857499999999998 1.1475 0 0 -13.71z" strokeWidth="0.75"></path>
     </g>
   </svg> },
-  { id: 'contact', label: 'Contacto', icon: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="Mobile-Phone--Streamline-Pixel" className='fill-current' height="24" width="24">
+  { id: 'contact', label: { es: 'Contacto', en: 'Contact' }, icon: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="Mobile-Phone--Streamline-Pixel" className='fill-current' height="24" width="24">
     <desc>Mobile Phone Streamline Icon: https://streamlinehq.com</desc>
     <title>mobile-phone</title>
     <g>
@@ -73,7 +75,9 @@ const menuItems = [
     </g>
   </svg> },
 ];
+
 const Sidebar = () => {
+    const { lang } = useLanguage();
     const [active, setActive] = useState('about');
     const [menuOpen, setMenuOpen] = useState(false);
     const [showLabels, setShowLabels] = useState(false);
@@ -142,96 +146,111 @@ const Sidebar = () => {
   
     return (
       <>
-        {/* === SVG FILTER (GOOEY EFFECT) === */}
-        <svg xmlns="http://www.w3.org/2000/svg" version="1.1" style={{ display: 'none' }}>
-          <defs>
-            <filter id="goo">
-              <feGaussianBlur in="SourceGraphic" result="blur" stdDeviation="8" />
-              <feColorMatrix
-                in="blur"
-                mode="matrix"
-                values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"
-                result="goo"
-              />
-              <feComposite in2="goo" in="SourceGraphic" result="mix" />
-            </filter>
-          </defs>
-        </svg>
-  
         {/* ----------------------------- */}
-        {/* 1. VERSIÓN MÓVIL (HAMBURGUESA) */}
+        {/* 1. VERSIÓN MÓVIL / TABLET     */}
         {/* ----------------------------- */}
-        <nav className="gooey-sidebar mobile-menu" style={{ filter: 'url(#goo)' }}>
-          <input
-            type="checkbox"
-            id="menu-open"
-            className="menu-open"
-            checked={menuOpen}
-            onChange={() => setMenuOpen(!menuOpen)}
+        {menuOpen && (
+          <div
+            className="fixed inset-0 z-30 bg-black/50 backdrop-blur-sm lg:hidden"
+            onClick={() => setMenuOpen(false)}
+            aria-hidden="true"
           />
-          <label htmlFor="menu-open" className="menu-open-button">
-            <svg className="hamburger-icon"  xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M4 6h16v2H4zm0 5h16v2H4zm16 5H4v2h16z"/></svg>
+        )}
 
+        <nav
+          className="gooey-sidebar lg:hidden"
+          aria-label={lang === 'es' ? 'Navegación principal' : 'Main navigation'}
+        >
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-label={
+              menuOpen
+                ? lang === 'es' ? 'Cerrar menú' : 'Close menu'
+                : lang === 'es' ? 'Abrir menú' : 'Open menu'
+            }
+            className={`w-12 h-12 rounded-full border-2 border-accent flex items-center justify-center shadow-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+              menuOpen
+                ? 'bg-accent text-[#062016]'
+                : 'bg-background text-text hover:bg-accent hover:text-[#062016]'
+            }`}
+          >
+            {menuOpen ? (
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M5 5h2v2H5zm4 4H7V7h2zm2 2H9V9h2zm2 0h-2v2H9v2H7v2H5v2h2v-2h2v-2h2v-2h2v2h2v2h2v2h2v-2h-2v-2h-2v-2h-2zm2-2v2h-2V9zm2-2v2h-2V7zm0 0V5h2v2z" />
+              </svg>
+            ) : (
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M4 6h16v2H4zm0 5h16v2H4zm16 5H4v2h16z" />
+              </svg>
+            )}
+          </button>
 
-            <svg className="close-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M5 5h2v2H5zm4 4H7V7h2zm2 2H9V9h2zm2 0h-2v2H9v2H7v2H5v2h2v-2h2v-2h2v-2h2v2h2v2h2v2h2v-2h-2v-2h-2v-2h-2zm2-2v2h-2V9zm2-2v2h-2V7zm0 0V5h2v2z"/></svg>
-
-          </label>
-  
-          {menuItems.map((item, index) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className={`menu-item ${active === item.id ? 'active' : ''}`} 
-              style={{
-                transform: menuOpen ? `translate3d(0, ${95 * (index + 1)}px, 0)` : 'translate3d(0,0,0)', 
-              }}
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' });
-                setActive(item.id);
-                setMenuOpen(false); 
-              }}
-            >
-              <div className="icon">{item.icon}</div>
-              <div className="label">{item.label}</div>
-            </a>
-          ))}
+          <div
+            className={`mt-2.5 p-2 rounded-2xl border-2 border-accent bg-background shadow-2xl min-w-[210px] flex flex-col gap-1.5 transition-all duration-200 origin-top-left ${
+              menuOpen
+                ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
+                : 'opacity-0 scale-95 -translate-y-2 pointer-events-none'
+            }`}
+          >
+            {menuItems.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' });
+                  setActive(item.id);
+                  setMenuOpen(false);
+                }}
+                className={`min-h-[46px] px-4 py-2.5 rounded-xl font-bit text-lg flex items-center gap-3 whitespace-nowrap transition-colors duration-150 ${
+                  active === item.id
+                    ? 'bg-accent text-[#062016] font-bold'
+                    : 'bg-background text-text hover:bg-hoveraccent'
+                }`}
+              >
+                <span className="w-6 h-6 shrink-0 flex items-center justify-center">{item.icon}</span>
+                <span className="leading-none">{item.label[lang]}</span>
+              </a>
+            ))}
+          </div>
         </nav>
 
         {/* ----------------------------- */}
         {/* 2. VERSIÓN DESKTOP (ASIDE) */}
         {/* ----------------------------- */}
         <aside
-            className="desktop-sidebar" 
-            onMouseEnter={() => setShowLabels(true)}
-            onMouseLeave={() => setShowLabels(false)}
+          className="desktop-sidebar"
+          aria-label={lang === 'es' ? 'Navegación lateral' : 'Side navigation'}
+          onMouseEnter={() => setShowLabels(true)}
+          onMouseLeave={() => setShowLabels(false)}
         >
-            {menuItems.map((item) => (
-                <a
-                    key={item.id}
-                    href={`#${item.id}`}
-                    onClick={(e) => {
-                        e.preventDefault();
-                        document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' });
-                        setActive(item.id); 
-                    }}
-                    className={`font-bit text-lg flex items-center px-4 py-2 rounded-xl transition-colors duration-300
-                        ${active === item.id 
-                            ? 'bg-accent text-[#062016]' 
-                            : 'text-text hover:bg-[#3fe2f720]'}
-                    `}
-                >
-                    {item.icon} 
-                    
-                    <span
-                        className={`overflow-hidden transition-all duration-300 ease-in-out whitespace-nowrap
-                            ${showLabels ? 'max-w-[150px] opacity-100 ml-3' : 'max-w-0 opacity-0'}
-                        pointer-events-none`}
-                    >
-                        {item.label}
-                    </span>
-                </a>
-            ))}
+          {menuItems.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' });
+                setActive(item.id);
+              }}
+              className={`font-bit text-lg flex items-center px-3.5 py-2.5 rounded-xl transition-colors duration-200 shadow-sm ${
+                active === item.id
+                  ? 'bg-accent text-[#062016] font-bold'
+                  : 'text-text bg-background hover:bg-hoveraccent'
+              }`}
+            >
+              <span className="w-6 h-6 shrink-0 flex items-center justify-center">{item.icon}</span>
+              <span
+                className={`overflow-hidden transition-all duration-300 ease-in-out whitespace-nowrap pointer-events-none ${
+                  showLabels ? 'max-w-[150px] opacity-100 ml-3' : 'max-w-0 opacity-0'
+                }`}
+              >
+                {item.label[lang]}
+              </span>
+            </a>
+          ))}
         </aside>
       </>
     );

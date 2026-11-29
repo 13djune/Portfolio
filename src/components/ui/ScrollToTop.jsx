@@ -22,12 +22,13 @@ const ScrollToTop = () => {
   }, []);
 
   return (
-    <div className="fixed bottom-4 right-4 z-50">
+    <div className="fixed bottom-4 right-4 z-40">
       {isVisible && (
         <button
+          type="button"
           onClick={scrollToTop}
-          className="pixelbutton bg-primary text-background p-4 rounded-full hover:bg-opacity-90 hover:text-text-inverse transition-all duration-300"
-          aria-label="Scroll to top"
+          className="pixelbutton !p-0 !m-0 w-12 h-12 !rounded-full bg-primary text-background flex items-center justify-center hover:bg-opacity-90 transition-all duration-200"
+          aria-label="Volver arriba"
         >
           <ArrowUpIcon />
         </button>

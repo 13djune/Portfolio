@@ -1,4 +1,5 @@
 import React from 'react';
+import { LanguageProvider } from './context/LanguageContext';
 import Header from './components/layout/Header';
 import ThemeToggle from './components/layout/ThemeToggle';
 import Footer from './components/layout/Footer';
@@ -11,18 +12,20 @@ import CustomCursor from './components/ui/CustomCursor';
 
 export default function App() {
   return (
-    <div className="min-h-screen transition-colors duration-500">
-        <CustomCursor /> 
-      <Header />
-      <ThemeToggle />
-      <main className="pt-20">
-        <Home />
-        <About id="about" />
-        <Projects id="projects" />
-        <Contact id="contact" />
-      </main>
-      <Footer />
-      <ScrollToTop />
-    </div>
+    <LanguageProvider>
+      <div className="min-h-screen w-full overflow-x-clip transition-colors duration-500">
+        <CustomCursor />
+        <Header />
+        <ThemeToggle />
+        <main className="w-full lg:pl-20">
+          <Home />
+          <About id="about" />
+          <Projects id="projects" />
+          <Contact id="contact" />
+        </main>
+        <Footer />
+        <ScrollToTop />
+      </div>
+    </LanguageProvider>
   );
 }

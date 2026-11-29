@@ -1,6 +1,9 @@
 import React from 'react';
+import { useLanguage } from '../../context/LanguageContext';
 
 const ContactSocials = () => {
+    const { lang } = useLanguage();
+    const isEn = lang === 'en';
     const icons = {
         github: (
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="Coding-Apps-Websites-Programming-Hold-Code--Streamline-Pixel" className='fill-secondary w-[3rem]'>
@@ -159,56 +162,55 @@ const ContactSocials = () => {
   const modules = [
     {
       title: 'Github',
-      description: 'Ver más de mis proyectos programados.',
+      description: isEn
+        ? 'Explore more of my coded projects.'
+        : 'Ver más de mis proyectos programados.',
       to: 'https://github.com/13djune',
       icon: 'github'
     },
     {
       title: 'LinkedIn',
-      description: 'Vamos a conectar.',
+      description: isEn ? "Let's connect." : 'Vamos a conectar.',
       to: 'https://www.linkedin.com/in/bel%C3%A9n-castillo-chac%C3%B3n-11540925a/',
       icon: 'linkedin'
     },
     {
       title: 'Instagram',
-      description: '¡Sígueme en mis redes sociales!',
+      description: isEn ? 'Follow me on social media!' : '¡Sígueme en mis redes sociales!',
       to: 'https://instagram.com/404.june',
       icon: 'instagram'
     },
     {
       title: 'Email',
-      description: 'Envíame un correo electrónico.',
+      description: isEn ? 'Send me an email.' : 'Envíame un correo electrónico.',
       to: 'mailto:belencastillocha@gmail.com',
       icon: 'email'
     }
   ];
 
   return (
-    <div className="socials grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 max-w-6xl mx-auto w-full">
-   {modules.map((module, index) => (
-  <div
-    key={index}
-    className="pixelbutton soci  transition-transform transform hover:bg-[#bcfeeb64] hover:scale-105 bg-[#bcfeeb64] dark:bg-[#22866531] bg-cover"
-  >
-    <a 
-      href={module.to} 
-      target="_blank" 
-      rel="noopener noreferrer" 
-      className="block p-4 text-text"
-    >
-      <div className="flex items-center mb-2">
-        <span className="text-3xl mr-2">
-          {icons[module.icon]} 
-        </span>
-        <div className='flex flex-col'>
-        <h4 className="text-xl font-bold font-bit text-secondary">{module.title}</h4>
-      <p className="text-text line-clamp-2">{module.description}</p>
-
-        </div>
-      </div>
-    </a>
-  </div>
-))}
+    <div className="socials grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 px-1 sm:px-2 max-w-6xl mx-auto w-full">
+      {modules.map((module, index) => (
+        <a
+          key={index}
+          href={module.to}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="pixelbutton soci !m-0 !p-4 !w-full !justify-start text-left flex items-center gap-3 transition-transform bg-[#bcfeeb64] dark:bg-[#22866531] hover:bg-[#bcfeeb99] text-text"
+        >
+          <span className="shrink-0 flex items-center justify-center w-11 h-11">
+            {icons[module.icon]}
+          </span>
+          <div className="flex flex-col min-w-0">
+            <h4 className="text-lg sm:text-xl font-bold font-bit text-secondary leading-tight">
+              {module.title}
+            </h4>
+            <p className="text-sm sm:text-base text-text opacity-90 leading-snug mt-0.5">
+              {module.description}
+            </p>
+          </div>
+        </a>
+      ))}
     </div>
   );
 };

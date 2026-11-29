@@ -5,6 +5,8 @@
 @font-face {
   font-family: 'Bit';
   src: url('./assets/fonts/PPNeueBit-Bold.otf');
+  font-weight: 400;
+  font-style: normal;
 }
 @font-face {
   font-family: 'Daydream';
@@ -22,11 +24,11 @@
   --primary-hover: #6ef1c192;
   --secondary-hover: #b3b1fc53;
   
-    --primary-gradient-start: #9d8ee5;
-    --primary-gradient-end: #663dd6;
-  }
+  --primary-gradient-start: #9d8ee5;
+  --primary-gradient-end: #663dd6;
+  --focus-outline: #3fe2f7;
+}
 .dark {
-
   --text: #e1f9f0;
   --text-inverse: #062016;
   --background: #05140f;
@@ -36,14 +38,19 @@
   --hover-accent: #3fe2f754;
   --primary-hover: #3ed9a58e;
   --secondary-hover: #9e99f855;
+  --focus-outline: #08aabf;
 }
 
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
 
 body {
-  background-color: var(--background) ;
+  background-color: var(--background);
   color: var(--text);
+  overflow-x: hidden;
   cursor: none !important;
-
 }
 .dark-mode body {
   background-color: var(--background-dark);
@@ -60,6 +67,15 @@ h1,h2,h3{
 p{
  @apply
  font-bit
+}
+strong {
+  font-weight: 400;
+  font-synthesis: none;
+  color: inherit;
+  background: transparent;
+  text-decoration: none;
+  letter-spacing: 0.025em;
+  text-shadow: 0.04em 0 0 currentColor;
 }
 .primarybutton{
   @apply
@@ -352,273 +368,132 @@ p{
 
 .gooey-sidebar {
   position: fixed;
-  top: 2rem;
-  left: 1.5rem;
-  z-index: 100; 
+  top: 1rem;
+  left: 1rem;
+  z-index: 40;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
 }
-
-.menu-open {
-  display: none; 
-}
-
-/* BOTÓN PRINCIPAL DEL MENÚ */
-.menu-open-button {
-  background: var(--text-inverse);
-  border: 2px solid var(--accent);
-  border-radius: 50%;
-  width: 60px;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative; 
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
-  color: var(--accent);
-}
-
-.menu-open-button:hover {
-  background: var(--accent);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15); 
-  color: var(--text-inverse); 
-}
-
-.menu-open-button .hamburger-icon,
-.menu-open-button .close-icon {
-  position: absolute; 
-  width: 28px; 
-  height: 28px;
-  stroke: currentColor; 
-  transition: opacity 0.3s ease, transform 0.3s ease; 
-}
-
-.menu-open-button .hamburger-icon {
-  opacity: 1;
-  transform: rotate(0deg) scale(1);
-}
-
-.menu-open-button .close-icon {
-  opacity: 0;
-  transform: rotate(-90deg) scale(0.8); 
-}
-
-.menu-open:checked + .menu-open-button .hamburger-icon {
-  opacity: 0;
-  transform: rotate(90deg) scale(0.8); 
-}
-
-.menu-open:checked + .menu-open-button .close-icon {
-  opacity: 1;
-  transform: rotate(0deg) scale(1); 
-}
-
-.menu-open:checked + .menu-open-button {
-  background: var(--accent);
-  color: var(--text-inverse);
-}
-
-
-.menu-item {
-  background: var(--text-inverse);
-  border: 2px solid var(--accent);
-  color: var(--accent);
-  border-radius: 32px; 
-  width: 80px;
-  height: 85px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  position: absolute; 
-  top: 0;
-  left: 0;
-  text-decoration: none;
-  font-size: 0.8rem;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
-  
-  opacity: 0; 
-  pointer-events: none;
-  z-index: -1; 
-  
-  transition: transform 0.4s ease, 
-              background 0.3s, 
-              color 0.3s, 
-              box-shadow 0.3s ease, 
-              opacity 0.3s ease;
-}
-
-.menu-open:checked ~ .menu-item {
-  opacity: 1;
-  pointer-events: auto; 
-  z-index: 1;
-}
-
-.menu-item .icon {
-  display: flex; 
-  justify-content: center;
-  align-items: center;
-}
-
-
-.menu-item .label {
-  margin-top: 4px;
-  font-weight: 500;
-  color: inherit; 
-}
-
-.menu-item:hover {
-  background: var(--accent);
-  color: #062016;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15); 
-}
-
-.menu-item.active {
-  background: var(--accent);
-  color: #062016;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15); 
-}
-
-@media (max-width: 768px) {
-  .menu-item {
-    width: 70px;
-    height: 75px;
-  }
-  .menu-item .label {
-    font-size: 0.75rem;
-  }
-}
-
-/* ================================================================== */
-/* LÓGICA RESPONSIVE MENU                                             */
-/* ================================================================== */
 
 .desktop-sidebar {
-    display: none;
+  display: none;
 }
 
 @media (min-width: 1024px) {
-    .gooey-sidebar { 
-        display: none !important;
-    }
+  .gooey-sidebar {
+    display: none !important;
+  }
 
-    .desktop-sidebar {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        
-        position: fixed;
-        top: 25vh; 
-        left: 2rem;
-        z-index: 40; 
-        
-        padding: 0;
-        margin: 0;
-        list-style: none;
-        
-        gap: 0.75rem; 
-    }
+  .desktop-sidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: fixed;
+    top: 25vh;
+    left: 1.25rem;
+    z-index: 40;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    gap: 0.75rem;
+  }
 
-    .desktop-sidebar a {
-        display: flex;
-        align-items: center; 
-        text-decoration: none;
-        
-    }
+  .desktop-sidebar a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
 }
 
 /* ================================================================== */
-/* AJUSTES RESPONSIVE PARA DISPOSITIVOS PEQUEÑOS (< 1024px) */
+/* AJUSTES RESPONSIVE PARA DISPOSITIVOS PEQUEÑOS Y TÁCTILES           */
 /* ================================================================== */
 
-/* -------------------------------------------------- */
-/* 1. Ocultar el cursor personalizado en dispositivos pequeños */
-/* -------------------------------------------------- */
-@media (max-width: 1023px) {
+@media (hover: none) and (pointer: coarse) {
   #cursor,
   #cursor-border {
     display: none !important;
   }
 
   body {
-    cursor: default !important;
+    cursor: auto !important;
   }
-  .slideover{
+}
+
+@media (max-width: 1023px) {
+  .slideover {
     padding-top: 4rem;
   }
-
 }
 
-/* -------------------------------------------------- */
-/* 2. Ajustes para Teléfonos (Máximo 640px) */
-/* -------------------------------------------------- */
 @media (max-width: 640px) {
-  h1 {
-    font-size: 2.5rem; 
-  }
-
-  h2 {
-    font-size: 1.8rem;
-  }
-
-  p {
-    font-size: 1rem;
-  }
-
   .primarybutton,
   .animationbutton {
-    padding: 0.75rem 1.25rem; 
-    font-size: 0.9rem;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.95rem;
   }
 
-  .pixelbutton, .pixelbutton2, .pixelbutton3 {
-    padding: 0.6rem 1.1rem; 
-    margin: 0.5rem 0.5rem;
-    font-size: 0.8rem;
+  .pixelbutton,
+  .pixelbutton2,
+  .pixelbutton3 {
+    padding: 0.65rem 1rem;
+    margin: 0.25rem;
+    font-size: 0.95rem;
   }
 }
 
-/* -------------------------------------------------- */
-/* 3. Ajustes para la Galería de Imágenes (.mwg_effect000) */
-/* -------------------------------------------------- */
 @media (max-width: 767px) {
   .mwg_effect000 .medias {
     grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-    gap: 8px; 
-    padding: 20px 10px; 
+    gap: 8px;
+    padding: 20px 10px;
   }
   .mwg_effect000 .media img {
     max-height: 120px;
   }
 }
 
-/* -------------------------------------------------- */
-/* 4. Ajustes para el Menú (Gooey Sidebar) - Para Móviles Muy Pequeños */
-/* -------------------------------------------------- */
-/* Ya tienes una query en 768px, añadiremos una para 480px o menos si es necesario */
-@media (max-width: 480px) {
-  .gooey-sidebar {
-    top: 1rem;
-    left: 1rem;
-  }
+/* ================================================================== */
+/* SCROLL REVEAL (INTERSECTION OBSERVER FADE-IN + SLIDE-UP)           */
+/* ================================================================== */
 
-  .menu-open-button {
-    width: 50px;
-    height: 50px;
-  }
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
 
-  .menu-open-button .hamburger-icon,
-  .menu-open-button .close-icon {
-    width: 24px;
-    height: 24px;
-  }
-  
-  .menu-item {
-    width: 60px;
-    height: 65px;
-    font-size: 0.7rem;
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.scroll-reveal.is-settled {
+  will-change: auto;
+  transition-delay: 0ms;
+}
+
+.scroll-reveal-delay-1 {
+  transition-delay: 90ms;
+}
+
+.scroll-reveal-delay-2 {
+  transition-delay: 180ms;
+}
+
+.scroll-reveal-delay-3 {
+  transition-delay: 270ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
   }
 }

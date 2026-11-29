@@ -1,51 +1,69 @@
 import React from 'react';
 import Burbujas from '../../assets/img/burbujas.gif';
 import Ordena from '../../assets/img/ordena.png';
+import { useLanguage } from '../../context/LanguageContext';
+import ScrollReveal from '../ui/ScrollReveal';
 
-const Home = () => (
-  // Añadido 'relative' y 'overflow-hidden' para contener los elementos absolutos
-  <section id="home" className="h-screen relative flex items-center justify-center p-4 transition-colors duration-500 overflow-hidden">
-    
-    {/* Contenedor de texto con z-10 para que esté siempre encima de las imágenes */}
-    <div className="text-center z-10 relative max-w-2xl mx-auto">
-      <h1 className='text-4xl leading-[2] md:text-5xl md:leading-[2]  font-bold mb-2'>
-        Holaa!! Soy Belen
-      </h1>
-      <h3 className='text-xl md:text-2xl font-bold mb-6 text-text/80'>
-        o june
-      </h3>
-      
-      <div className="space-y-2 text-base md:text-lg">
-        <p>una diseñadora gráfica y multimedia</p>
-        <p>con un máster en diseño interactivo (UX/UI),</p>
-        <p>establecida en Madrid.</p>
-        <p className="mt-4 font-medium">Encantada de conocerte :)</p>
-      </div>
-    </div>
+const Home = () => {
+  const { lang } = useLanguage();
+  const isEn = lang === 'en';
 
-    {/* IMÁGENES DECORATIVAS */}
-    
-    {/* Burbujas: 
-       - Móvil: Pequeñas (w-24), abajo a la izquierda pero con poco margen.
-       - Desktop: Más grandes (w-32 o w-[8rem]), más adentro de la pantalla.
-    */}
-    <img 
-      src={Burbujas} 
-      alt="Two bubbles in pixel art" 
-      className="absolute w-24 md:w-[8rem] left-4 bottom-16 md:left-[10%] md:bottom-[15%] lg:left-[15rem] lg:bottom-[8rem] opacity-90"
-    /> 
+  return (
+    <section
+      id="home"
+      className="min-h-[100dvh] relative flex items-center justify-center px-5 pt-20 pb-14 sm:px-8 transition-colors duration-500 overflow-x-clip"
+    >
+      <ScrollReveal
+        threshold={0.01}
+        rootMargin="0px"
+        className="w-full max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-[minmax(6.5rem,1fr)_minmax(0,36rem)_minmax(6.5rem,1fr)] items-center gap-6 md:gap-8"
+      >
+        {/* Decoración izquierda en desktop / inferior en móvil */}
+        <div className="order-3 md:order-1 flex justify-center md:self-end md:pb-2">
+          <img
+            src={Burbujas}
+            alt="Two bubbles in pixel art"
+            className="pointer-events-none select-none w-16 sm:w-20 md:w-28 lg:w-32 h-auto object-contain opacity-95"
+          />
+        </div>
 
-    {/* Ordenador: 
-       - Móvil: Pequeño (w-24), arriba a la derecha.
-       - Desktop: Más grande, posición original ajustada.
-    */}
-    <img 
-      src={Ordena} 
-      alt="Old PC computer in pixel art in isometric" 
-      className="absolute w-24 md:w-[8rem] right-4 top-20 md:right-[10%] md:top-[15%] lg:right-[15rem] lg:top-[8rem] opacity-90"
-    /> 
+        {/* Bloque de texto principal (nunca solapado) */}
+        <div className="order-2 md:order-2 text-center z-10 relative mx-auto max-w-2xl">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl leading-relaxed sm:leading-[1.7] md:leading-[1.8] font-bold mb-2 text-balance">
+            {isEn ? "Hiii!! I'm Belen" : 'Holaa!! Soy Belen'}
+          </h1>
+          <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-6 text-text opacity-80">
+            {isEn ? 'or june' : 'o june'}
+          </h3>
 
-  </section>
-);
+          {isEn ? (
+            <div className="space-y-1.5 sm:space-y-2 text-lg sm:text-xl md:text-2xl leading-relaxed">
+              <p>a <strong>graphic &amp; multimedia designer</strong></p>
+              <p>with a <strong>master&apos;s in interactive design (UX/UI)</strong>,</p>
+              <p>based in <strong>Madrid</strong>.</p>
+              <p className="pt-3 font-medium text-primary">Nice to meet you :)</p>
+            </div>
+          ) : (
+            <div className="space-y-1.5 sm:space-y-2 text-lg sm:text-xl md:text-2xl leading-relaxed">
+              <p>una <strong>diseñadora gráfica y multimedia</strong></p>
+              <p>con un <strong>máster en diseño interactivo (UX/UI)</strong>,</p>
+              <p>establecida en <strong>Madrid</strong>.</p>
+              <p className="pt-3 font-medium text-primary">Encantada de conocerte :)</p>
+            </div>
+          )}
+        </div>
+
+        {/* Decoración derecha en desktop / superior en móvil */}
+        <div className="order-1 md:order-3 flex justify-center md:self-start md:pt-2">
+          <img
+            src={Ordena}
+            alt="Old PC computer in pixel art in isometric"
+            className="pointer-events-none select-none w-20 sm:w-24 md:w-28 lg:w-32 h-auto object-contain opacity-95"
+          />
+        </div>
+      </ScrollReveal>
+    </section>
+  );
+};
 
 export default Home;

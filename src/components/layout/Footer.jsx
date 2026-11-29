@@ -1,42 +1,48 @@
 import React from 'react';
 import Cerezas from '../../assets/img/cerezas.gif';
-const styles = `
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.marquee {
-  overflow: hidden;
-  white-space: nowrap;
-}
-.marquee-content {
-  display: inline-block;
-  animation: marquee 20s linear infinite;
-}
-`;
+import { useLanguage } from '../../context/LanguageContext';
+import ScrollReveal from '../ui/ScrollReveal';
 
 const Footer = () => {
+  const { lang } = useLanguage();
+  const isEn = lang === 'en';
+
   return (
-    <footer className="mt-20  pt-8 z-0">
-      <style>{styles}</style>
-      <div className="relative overflow-hidden">
-     
-      </div>
-      <div className="relative w-full overflow-hidden  h-[60dvh] flex flex-col items-center justify-center">
-        <div className="relative z-10  text-text flex flex-col items-center text-center">
-          <p>¡Trabajemos juntos para crear algo inolvidable!</p>
-          <br/>
-
-          <p>Toda esta web está programada por mí (con React) &lt;3 </p>
-          <br/>
-
-          <p>Belén (June) Castillo · actualizado diciembre {new Date().getFullYear()} ©</p>
-          <br/>
-
-          <p>Pixel art: <a id="marina" href="https://marinamartinprieto.cargo.site/" className="text-blue-400 hover:underline">Marina Martín (Concept Artist)</a></p>
-          <img src={Cerezas} alt="Cherries in pixel art moving" className="cereza mt-4 w-[7rem] absolute right-[-14rem]" />
+    <footer className="mt-12 md:mt-20 border-t border-black/10 dark:border-white/10 py-12 md:py-16 px-4 sm:px-6 lg:pl-20">
+      <ScrollReveal className="max-w-3xl mx-auto flex flex-col items-center justify-center gap-6 text-center">
+        <div className="text-text space-y-2.5 text-base sm:text-lg">
+          <p>
+            {isEn
+              ? "Let's work together to create something unforgettable!"
+              : '¡Trabajemos juntos para crear algo inolvidable!'}
+          </p>
+          <p>
+            {isEn
+              ? 'This entire website is coded by me (with React) <3'
+              : 'Toda esta web está programada por mí (con React) <3'}
+          </p>
+          <p className="opacity-80">
+            Belén (June) Castillo · {isEn ? 'updated' : 'actualizado'} {new Date().getFullYear()} ©
+          </p>
+          <p className="text-sm sm:text-base opacity-80">
+            Pixel art:{' '}
+            <a
+              id="marina"
+              href="https://marinamartinprieto.cargo.site/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent hover:underline"
+            >
+              Marina Martín (Concept Artist)
+            </a>
+          </p>
         </div>
-      </div>
+        <img
+          src={Cerezas}
+          alt="Cherries in pixel art moving"
+          className="cereza w-20 sm:w-24 md:w-28 h-auto shrink-0 object-contain pointer-events-none select-none"
+        />
+      </ScrollReveal>
     </footer>
   );
 };
