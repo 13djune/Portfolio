@@ -314,41 +314,75 @@ strong {
   mix-blend-mode: darken;
 }
 
-/* --- Estilos Base --- */
-#cursor, #cursor-border {
+/* --- Estilos Base del Cursor (100% GPU, cero reflows) --- */
+#cursor,
+#cursor-border {
   position: fixed;
-  top: 0;
-  left: 0;
-  border-radius: 50%;
   pointer-events: none;
-  /* Inicialmente fuera de pantalla para que no parpadee al cargar */
-  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%); 
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  transition: opacity 0.15s ease;
+  will-change: transform;
+}
+
+#cursor.cursor-visible,
+#cursor-border.cursor-visible {
+  opacity: 1;
 }
 
 #cursor {
-  width: 8px; 
+  top: -4px;
+  left: -4px;
+  width: 8px;
   height: 8px;
+  border-radius: 50%;
   background: #3ed9a6;
   z-index: 9999;
-  will-change: transform; 
 }
 
 #cursor-border {
+  top: -35px;
+  left: -35px;
   width: 70px;
   height: 70px;
-  background: radial-gradient(circle, #3ed9a6 10%, rgba(255, 255, 255, 0) 60%);
   mix-blend-mode: normal;
   z-index: 9998;
-  transition: width 0.3s ease, height 0.3s ease, background 0.3s ease, mix-blend-mode 0.3s ease;
-  will-change: transform, width, height; 
+}
+
+#cursor-border .cursor-border-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #3ed9a6 10%, rgba(255, 255, 255, 0) 60%);
+  transform: scale(1);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+  will-change: transform;
 }
 
 /* --- Estado Hover (Activado por la clase JS) --- */
 #cursor-border.cursor-hover {
-  width: 30px;  
-  height: 30px;
-  background: #3ed9a6; 
-  mix-blend-mode: difference; 
+  mix-blend-mode: difference;
+}
+
+#cursor-border.cursor-hover .cursor-border-inner {
+  transform: scale(0.43);
+  background: #3ed9a6;
+}
+
+/* --- Destacado de centro/empresa en Experiencia y Educación --- */
+.place-highlight {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 0.375rem;
+  background-color: rgba(62, 217, 166, 0.18);
+  border: 1px solid rgba(62, 217, 166, 0.42);
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.dark .place-highlight {
+  background-color: rgba(38, 192, 140, 0.16);
+  border-color: rgba(38, 192, 140, 0.38);
 }
 .control-btn {
   @apply flex flex-row inline-flex items-center justify-center px-4 py-2 border rounded-md text-sm font-medium transition-colors duration-200 

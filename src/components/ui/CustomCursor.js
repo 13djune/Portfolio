@@ -1,120 +1,166 @@
-import React, { useEffect, useRef, useCallback } from 'react';
+import React, { useEffect, useRef } from 'react';
+
+const INTERACTIVE_SELECTOR =
+  'a, button, .info, .soci, .card, [role="button"], [role="tab"], input, select, textarea, label';
 
 const CustomCursor = () => {
-    const cursorPos = useRef({ x: -100, y: -100 });
-    const cursorBorderPos = useRef({ x: -100, y: -100 });
-    const hasMoved = useRef(false);
+  const cursorRef = useRef(null);
+  const cursorBorderRef = useRef(null);
 
-    const cursorRef = useRef(null);
-    const cursorBorderRef = useRef(null);
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
 
-    // Velocidad de movimiento del borde (suavizado). ¡Valor más alto para más arrastre!
-    const easting = 30;
+    const isTouchOnly = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    if (isTouchOnly) return undefined;
 
-    const updateCursorPosition = useCallback((event) => {
-        const x = event.clientX;
-        const y = event.clientY;
+    const cursorEl = cursorRef.current;
+    const borderEl = cursorBorderRef.current;
+    if (!cursorEl || !borderEl) return undefined;
 
-        cursorPos.current = { x, y };
+    let targetX = -100;
+    let targetY = -100;
+    let borderX = -100;
+    let borderY = -100;
+    let isVisible = false;
+    let isHovering = false;
+    let lastCheckedTarget = null;
+    let rafId = null;
+    let lastTime = 0;
 
-        if (!hasMoved.current) {
-            hasMoved.current = true;
-            cursorBorderPos.current = { x, y };
-        }
+    // Suavizado independiente de los Hz del monitor (fluido y sin quedarse rezagado)
+    const FOLLOW_SPEED = 14;
 
-        if (cursorRef.current) {
-            const halfW = cursorRef.current.offsetWidth / 2;
-            const halfH = cursorRef.current.offsetHeight / 2;
-            cursorRef.current.style.transform = `translate3d(${x - halfW}px, ${y - halfH}px, 0)`;
-        }
-    }, []);
+    const setHoverState = (nextHover) => {
+      if (isHovering === nextHover) return;
+      isHovering = nextHover;
+      borderEl.classList.toggle('cursor-hover', nextHover);
+    };
 
-    const handleHover = useCallback((event) => {
-        const target = event.target;
-        if (!target || typeof target.closest !== 'function') return;
+    const setVisibility = (nextVisible) => {
+      if (isVisible === nextVisible) return;
+      isVisible = nextVisible;
+      cursorEl.classList.toggle('cursor-visible', nextVisible);
+      borderEl.classList.toggle('cursor-visible', nextVisible);
+    };
 
-        if (target.closest('.cursor-ignore')) {
-            return;
-        }
+    const updateHoverFromTarget = (target) => {
+      if (target === lastCheckedTarget) return;
+      lastCheckedTarget = target;
 
-        const isInteractive = Boolean(
-            target.closest('a, button, .info, .soci, .card, [role="button"], [role="tab"]')
-        );
+      if (!target || typeof target.closest !== 'function') {
+        setHoverState(false);
+        return;
+      }
 
-        if (cursorBorderRef.current) {
-            if (event.type === 'mouseover' && isInteractive) {
-                cursorBorderRef.current.style.mixBlendMode = 'difference';
-                cursorBorderRef.current.style.background = '#3ed9a6';
-                cursorBorderRef.current.style.width = '30px';
-                cursorBorderRef.current.style.height = '30px';
-            } else if (event.type === 'mouseout') {
-                const related = event.relatedTarget;
-                if (
-                    related &&
-                    typeof related.closest === 'function' &&
-                    related.closest('a, button, .info, .soci, .card, [role="button"], [role="tab"]')
-                ) {
-                    return;
-                }
-                cursorBorderRef.current.style.mixBlendMode = 'normal';
-                cursorBorderRef.current.style.background =
-                    'radial-gradient(circle, #3ed9a6 10%, rgba(255, 255, 255, 0) 60%)';
-                cursorBorderRef.current.style.width = '70px';
-                cursorBorderRef.current.style.height = '70px';
-            }
-        }
-    }, []);
+      if (target.closest('.cursor-ignore')) {
+        setHoverState(false);
+        return;
+      }
 
-    useEffect(() => {
-        if (typeof window === 'undefined') return;
+      setHoverState(Boolean(target.closest(INTERACTIVE_SELECTOR)));
+    };
 
-        // Solo desactivar en dispositivos exclusivamente táctiles (sin puntero fino/hover)
-        const isTouchOnly = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-        if (isTouchOnly) return;
+    const tick = (now) => {
+      rafId = null;
+      if (!isVisible) return;
 
-        let animationFrameId;
-        let isRunning = true;
+      const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 1 / 60;
+      lastTime = now;
 
-        const loop = () => {
-            if (!isRunning) return;
-            const targetPos = cursorPos.current;
-            const currentBorderPos = cursorBorderPos.current;
+      const factor = 1 - Math.exp(-FOLLOW_SPEED * dt);
+      const dx = targetX - borderX;
+      const dy = targetY - borderY;
 
-            const newX = currentBorderPos.x + (targetPos.x - currentBorderPos.x) / easting;
-            const newY = currentBorderPos.y + (targetPos.y - currentBorderPos.y) / easting;
+      if (Math.abs(dx) < 0.15 && Math.abs(dy) < 0.15) {
+        borderX = targetX;
+        borderY = targetY;
+        borderEl.style.transform = `translate3d(${borderX}px, ${borderY}px, 0)`;
+        lastTime = 0;
+        return;
+      }
 
-            cursorBorderPos.current = { x: newX, y: newY };
+      borderX += dx * factor;
+      borderY += dy * factor;
+      borderEl.style.transform = `translate3d(${borderX}px, ${borderY}px, 0)`;
 
-            if (cursorBorderRef.current && hasMoved.current) {
-                const halfW = cursorBorderRef.current.offsetWidth / 2;
-                const halfH = cursorBorderRef.current.offsetHeight / 2;
-                cursorBorderRef.current.style.transform = `translate3d(${newX - halfW}px, ${newY - halfH}px, 0)`;
-            }
+      rafId = requestAnimationFrame(tick);
+    };
 
-            animationFrameId = requestAnimationFrame(loop);
-        };
+    const ensureAnimating = () => {
+      if (rafId === null) {
+        lastTime = 0;
+        rafId = requestAnimationFrame(tick);
+      }
+    };
 
-        document.addEventListener('mousemove', updateCursorPosition, { passive: true });
-        document.addEventListener('mouseover', handleHover);
-        document.addEventListener('mouseout', handleHover);
+    const handlePointerMove = (event) => {
+      if (event.pointerType === 'touch') return;
 
-        animationFrameId = requestAnimationFrame(loop);
+      targetX = event.clientX;
+      targetY = event.clientY;
 
-        return () => {
-            isRunning = false;
-            document.removeEventListener('mousemove', updateCursorPosition);
-            document.removeEventListener('mouseover', handleHover);
-            document.removeEventListener('mouseout', handleHover);
-            cancelAnimationFrame(animationFrameId);
-        };
-    }, [updateCursorPosition, handleHover]);
+      cursorEl.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
 
-    return (
-        <>
-            <div id="cursor" ref={cursorRef} />
-            <div id="cursor-border" ref={cursorBorderRef} />
-        </>
-    );
+      if (!isVisible) {
+        borderX = targetX;
+        borderY = targetY;
+        borderEl.style.transform = `translate3d(${borderX}px, ${borderY}px, 0)`;
+        setVisibility(true);
+      } else {
+        ensureAnimating();
+      }
+
+      updateHoverFromTarget(event.target);
+    };
+
+    const handlePointerDown = (event) => {
+      if (event.pointerType === 'touch') return;
+      handlePointerMove(event);
+    };
+
+    const handleHide = () => {
+      setVisibility(false);
+      setHoverState(false);
+      lastCheckedTarget = null;
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    const handleMouseOutWindow = (event) => {
+      if (!event.relatedTarget) {
+        handleHide();
+      }
+    };
+
+    // Capture phase en window asegura seguimiento fluido incluso al arrastrar o dibujar en el canvas
+    window.addEventListener('pointermove', handlePointerMove, { passive: true, capture: true });
+    window.addEventListener('pointerdown', handlePointerDown, { passive: true, capture: true });
+    document.addEventListener('mouseleave', handleHide);
+    window.addEventListener('mouseout', handleMouseOutWindow);
+    window.addEventListener('blur', handleHide);
+
+    return () => {
+      window.removeEventListener('pointermove', handlePointerMove, true);
+      window.removeEventListener('pointerdown', handlePointerDown, true);
+      document.removeEventListener('mouseleave', handleHide);
+      window.removeEventListener('mouseout', handleMouseOutWindow);
+      window.removeEventListener('blur', handleHide);
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+      }
+    };
+  }, []);
+
+  return (
+    <>
+      <div id="cursor" ref={cursorRef} aria-hidden="true" />
+      <div id="cursor-border" ref={cursorBorderRef} aria-hidden="true">
+        <div className="cursor-border-inner" />
+      </div>
+    </>
+  );
 };
 
 export default CustomCursor;

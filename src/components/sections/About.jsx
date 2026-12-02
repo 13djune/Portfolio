@@ -137,14 +137,19 @@ const About = () => {
                                     <h5 className="font-semibold text-primary font-bit text-xl sm:text-2xl leading-tight">
                                         {isEn ? 'Junior Web Technician' : 'Técnico Jr. de Web'}
                                     </h5>
-                                    <p className="text-text opacity-80 text-sm sm:text-base mt-0.5">
-                                        {isEn ? 'FNAC España · February 2026 - Present' : 'FNAC España · Febrero 2026 - Actualidad'}
-                                    </p>
-                                    <p className="text-base sm:text-lg text-text mt-1 leading-snug">
+                                    <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1 mt-1.5">
+                                        <span className="place-highlight font-bit text-sm sm:text-base">
+                                            <strong>FNAC España</strong>
+                                        </span>
+                                        <span className="font-bit text-text opacity-80 text-sm sm:text-base">
+                                            {isEn ? 'February 2026 - Present' : 'Febrero 2026 - Presente'}
+                                        </span>
+                                    </div>
+                                    <p className="text-base sm:text-lg text-text mt-2 leading-snug">
                                         {isEn ? (
-                                            <>Design of <strong>web visual assets</strong> and development of <strong>campaign landing pages</strong>.</>
+                                            <>Design of <strong>web visual assets</strong> and development of <strong>campaign landing pages</strong> alongside <strong>SEO and UX</strong> teams using the company&apos;s <strong>in-house CMS</strong>.</>
                                         ) : (
-                                            <>Diseño de <strong>creatividades para la web</strong> y desarrollo de <strong>landings para campañas</strong>.</>
+                                            <>Diseño de <strong>creatividades para la web</strong> y desarrollo de <strong>landings para campañas</strong> de la mano de equipos de <strong>SEO y UX</strong> en un <strong>CMS propio</strong> de la empresa.</>
                                         )}
                                     </p>
                                 </div>
@@ -158,12 +163,17 @@ const About = () => {
                                 </svg>
                                 <div className='pointer-events-none'>
                                     <h5 className="font-semibold text-primary font-bit text-xl sm:text-2xl leading-tight">
-                                        {isEn ? 'Front-End Developer (Freelance)' : 'Desarrolladora front-end (freelance)'}
+                                        {isEn ? 'Front-End Developer' : 'Desarrolladora front-end'}
                                     </h5>
-                                    <p className="text-text opacity-80 text-sm sm:text-base mt-0.5">
-                                        {isEn ? '2023 - Present' : '2023 - Presente'}
-                                    </p>
-                                    <p className="text-base sm:text-lg text-text mt-1 leading-snug">
+                                    <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1 mt-1.5">
+                                        <span className="place-highlight font-bit text-sm sm:text-base">
+                                            <strong>Freelance</strong>
+                                        </span>
+                                        <span className="font-bit text-text opacity-80 text-sm sm:text-base">
+                                            {isEn ? '2023 - Present' : '2023 - Presente'}
+                                        </span>
+                                    </div>
+                                    <p className="text-base sm:text-lg text-text mt-2 leading-snug">
                                         {isEn ? (
                                             <>Development of <strong>web applications</strong> and <strong>custom portfolios</strong>.</>
                                         ) : (
@@ -183,14 +193,23 @@ const About = () => {
                                     <h5 className="font-semibold text-primary font-bit text-xl sm:text-2xl leading-tight">
                                         {isEn ? 'Front-End & UI/UX Designer' : 'Diseñadora front-end & UI/UX'}
                                     </h5>
-                                    <p className="text-text opacity-80 text-sm sm:text-base mt-0.5">
-                                        {isEn ? 'UPM-GING (Next Generation Research Group) · 2025' : 'UPM-GING (Grupo de Investigación Next Generation) · 2025'}
-                                    </p>
-                                    <p className="text-base sm:text-lg text-text mt-1 leading-snug">
+                                    <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1 mt-1.5">
+                                        <span className="place-highlight font-bit text-sm sm:text-base">
+                                            <strong>
+                                                {isEn
+                                                    ? 'UPM-GING (Next Generation Research Group)'
+                                                    : 'UPM-GING (Grupo de Investigación Next Generation)'}
+                                            </strong>
+                                        </span>
+                                        <span className="font-bit text-text opacity-80 text-sm sm:text-base">
+                                            {isEn ? 'Internship · April - June 2025' : 'Prácticas · Abril - Junio 2025'}
+                                        </span>
+                                    </div>
+                                    <p className="text-base sm:text-lg text-text mt-2 leading-snug">
                                         {isEn ? (
-                                            <>Building <strong>user interfaces</strong> and designing <strong>user experiences</strong>.</>
+                                            <>Building <strong>user interfaces</strong> and designing <strong>user experiences</strong>, where I learned <strong>MongoDB</strong> and <strong>React</strong>.</>
                                         ) : (
-                                            <>Programación de <strong>interfaces</strong> y diseño de <strong>experiencias de usuario</strong>.</>
+                                            <>Programación de <strong>interfaces</strong> y diseño de <strong>experiencias de usuario</strong>, donde aprendí <strong>MongoDB</strong> y <strong>React</strong>.</>
                                         )}
                                     </p>
                                 </div>
@@ -214,8 +233,15 @@ const About = () => {
                                     <h5 className="font-semibold text-primary font-bit text-xl sm:text-2xl leading-tight">
                                         {isEn ? 'B.A. in Graphic & Multimedia Design' : 'Grado en Diseño Gráfico y Multimedia'}
                                     </h5>
-                                    <p className="text-text opacity-80 text-sm sm:text-base mt-0.5">UDIT · 2019-2024</p>
-                                    <p className="text-base sm:text-lg text-text mt-1 leading-snug">
+                                    <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1 mt-1.5">
+                                        <span className="place-highlight font-bit text-sm sm:text-base">
+                                            <strong>UDIT</strong>
+                                        </span>
+                                        <span className="font-bit text-text opacity-80 text-sm sm:text-base">
+                                            2019 - 2024
+                                        </span>
+                                    </div>
+                                    <p className="text-base sm:text-lg text-text mt-2 leading-snug">
                                         {isEn ? (
                                             <>Comprehensive training in <strong>graphic design</strong>, <strong>visual identity</strong>, editorial, animation, and <strong>multimedia design</strong>, combining visual storytelling with <strong>web development</strong> fundamentals.</>
                                         ) : (
@@ -235,8 +261,15 @@ const About = () => {
                                     <h5 className="font-semibold text-primary font-bit text-xl sm:text-2xl leading-tight">
                                         {isEn ? "Master's in Interactive Design" : 'Máster en Diseño Interactivo'}
                                     </h5>
-                                    <p className="text-text opacity-80 text-sm sm:text-base mt-0.5">ESD Madrid · 2024-2025</p>
-                                    <p className="text-base sm:text-lg text-text mt-1 leading-snug">
+                                    <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1 mt-1.5">
+                                        <span className="place-highlight font-bit text-sm sm:text-base">
+                                            <strong>ESD Madrid</strong>
+                                        </span>
+                                        <span className="font-bit text-text opacity-80 text-sm sm:text-base">
+                                            2024 - 2025
+                                        </span>
+                                    </div>
+                                    <p className="text-base sm:text-lg text-text mt-2 leading-snug">
                                         {isEn ? (
                                             <>Specialization in <strong>UX/UI design</strong>, <strong>user research</strong>, information architecture, and <strong>interactive prototyping</strong> focused on real-world digital products.</>
                                         ) : (
